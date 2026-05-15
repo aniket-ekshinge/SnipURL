@@ -1,0 +1,74 @@
+/* SnipURL — Site Styles */
+
+:root {
+    --bg: #f8f9fc;
+    --text: #1a1a2e;
+    --card: #ffffff;
+    --border: #e9ecef;
+}
+
+[data-theme="dark"] {
+    --bg: #0f172a;
+    --text: #e2e8f0;
+    --card: #1e293b;
+    --border: #334155;
+}
+
+:root {
+    --primary: #0d6efd;
+    --dark: #1a1a2e;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #f8f9fc;
+    color: #1a1a2e;
+}
+
+/* Navbar */
+.navbar-brand { letter-spacing: -0.02em; font-size: 1.3rem; }
+
+/* Hero */
+.hero-section {
+    background: linear-gradient(135deg, #0d6efd10 0%, #6610f210 100%);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+}
+
+.shorten-card {
+    background: #fff;
+    border-radius: 1rem;
+    border: 1px solid #e9ecef;
+}
+
+/* Feature cards */
+.feature-card {
+    border-radius: 1rem;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(13,110,253,0.1) !important;
+}
+.feature-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, #0d6efd20, #6610f220);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; color: var(--primary);
+}
+
+/* Dashboard */
+.table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+.table td { font-size: 0.875rem; }
+
+/* Monospace */
+.fw-mono { font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace; }
+
+/* Badges */
+.bg-primary-subtle { background-color: #cfe2ff !important; }
+
+/* Cards */
+.card { border-radius: 0.75rem; }

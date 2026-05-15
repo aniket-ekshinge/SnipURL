@@ -1,0 +1,93 @@
+@{
+    ViewData["Title"] = "Create Account";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4">
+                <h3 class="fw-bold mb-1 text-center">Create your account</h3>
+                <p class="text-secondary text-center small mb-4">Free forever. No credit card needed.</p>
+                <div id="reg-error" class="alert alert-danger d-none"></div>
+                <div id="reg-success" class="alert alert-success d-none">
+                    <i class="bi bi-check-circle-fill me-2"></i>Account created! <a href="/account/login">Login now</a>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Full Name</label>
+                    <input type="text" class="form-control" id="fullname" placeholder="Your name"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="you@example.com"/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="Min 8 chars, 1 uppercase, 1 digit"/>
+                    <div class="form-text">At least 8 characters, one uppercase letter, one digit.</div>
+                </div>
+                <button class="btn btn-primary w-100 fw-semibold shadow-sm" id="reg-btn" onclick="doRegister()">
+                    Create Account
+                </button>
+                <p class="text-center mt-3 small text-secondary">
+                    Already have an account? <a href="/account/login" class="text-primary">Login</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+async function doRegister() {
+    const fullName = document.getElementById('fullname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const errDiv = document.getElementById('reg-error');
+    const successDiv = document.getElementById('reg-success');
+    const btn = document.getElementById('reg-btn');
+
+    errDiv.classList.add('d-none');
+    successDiv.classList.add('d-none');
+
+    if (!fullName || !email || !password) {
+        errDiv.textContent = 'Please fill in all fields.';
+        errDiv.classList.remove('d-none');
+        return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Creating account...';
+
+    try {
+        const res = await fetch('/api/auth/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ email, password, fullName })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+            const errors = data.errors ? data.errors.join(' ') : (data.error || 'Registration failed.');
+            errDiv.textContent = errors;
+            errDiv.classList.remove('d-none');
+            return;
+        }
+
+        successDiv.classList.remove('d-none');
+        // Auto-redirect to dashboard since token is in cookie
+        setTimeout(() => window.location.href = '/dashboard', 1200);
+    } catch(e) {
+        errDiv.textContent = 'Network error. Please try again.';
+        errDiv.classList.remove('d-none');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+    }
+}
+document.getElementById('password').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doRegister();
+});
+</script>
+}

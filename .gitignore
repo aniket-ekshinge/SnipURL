@@ -1,0 +1,41 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/settings.json
+
+## Publish outputs
+publish/
+*.pubxml
+*.pubxml.user
+
+## User secrets
+**/appsettings.*.json
+!**/appsettings.Development.json
+
+## EF Core migrations (keep these)
+# !**/Migrations/
+
+## Logs
+logs/
+*.log
+
+## Coverage
+coverage/
+TestResults/
+
+## Docker
+docker-compose.override.yml
+
+## OS
+.DS_Store
+Thumbs.db
+
+## NuGet
+*.nupkg
+.nuget/
+
+## Secrets
+secrets.json

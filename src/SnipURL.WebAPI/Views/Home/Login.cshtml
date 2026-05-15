@@ -1,0 +1,64 @@
+@* Login.cshtml *@
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 p-4">
+                <h3 class="fw-bold mb-1 text-center">Welcome back</h3>
+                <p class="text-secondary text-center small mb-4">Login to manage your links</p>
+                <div id="login-error" class="alert alert-danger d-none"></div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" class="form-control" id="email" placeholder="you@example.com"/>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Password</label>
+                    <input type="password" class="form-control" id="password" placeholder="••••••••"/>
+                </div>
+                <button class="btn btn-primary w-100 fw-semibold shadow-sm" id="login-btn" onclick="doLogin()">
+                    Login
+                </button>
+                <p class="text-center mt-3 small text-secondary">
+                    No account? <a href="/account/register" class="text-primary">Sign up free</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+async function doLogin() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    const errDiv = document.getElementById('login-error');
+    const btn = document.getElementById('login-btn');
+
+    errDiv.classList.add('d-none');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Logging in...';
+
+    try {
+        const res = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            credentials: 'include',
+            body: JSON.stringify({email, password})
+        });
+        const data = await res.json();
+        if (!res.ok) { errDiv.textContent = data.error || 'Login failed.'; errDiv.classList.remove('d-none'); return; }
+        window.location.href = '/dashboard';
+    } catch(e) {
+        errDiv.textContent = 'Network error.'; errDiv.classList.remove('d-none');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = 'Login';
+    }
+}
+document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+</script>
+}
